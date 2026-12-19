@@ -1,0 +1,65 @@
+name: Blink
+on: [workflow_dispatch]
+
+jobs:
+  build-win64:
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: msys2 {0}
+    steps:
+      - name: Set up MSYS2 (UCRT64)
+        uses: msys2/setup-msys2@v2
+        with:
+          msystem: UCRT64
+          update: true
+          install: >
+            base-devel
+            mingw-w64-ucrt-x86_64-gcc
+            mingw-w64-ucrt-x86_64-make
+            mingw-w64-ucrt-x86_64-gtk3
+      - name: Checkout repository
+        uses: actions/checkout@v7
+        with:
+          repository: gatk555/blink
+          ref: main
+
+      - name: Build
+        run: |
+          cd lib
+          make
+          cd ../test
+          make
+
+      - uses: actions/upload-artifact@v6
+        with:
+          name: Blink_win
+          path: libblink.so
+
+  build-darwin-x64:
+    # macos-latest is an ARM architecture runner, you need to use the suffix -intel
+    runs-on: macos-15-intel
+    steps:
+      - name: Install Dependencies
+        run: | 
+          HOMEBREW_NO_INSTALL_FROM_API=1 brew install make gtk+3
+
+      - name: Checkout repository
+        uses: actions/checkout@v7
+        with:
+          repository: gatk555/blink
+          ref: main
+
+      - name: Build
+        run: |
+          cd lib
+          make
+          cd ../test
+          make
+          cd ..
+          ls
+
+      - uses: actions/upload-artifact@v6
+        with:
+          name: Blink_win
+          path: libblink.so
