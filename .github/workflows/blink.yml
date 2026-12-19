@@ -43,7 +43,7 @@ jobs:
     steps:
       - name: Install Dependencies
         run: | 
-          brew install make gtk+3
+          brew install make gtk+3 || true
 
       - name: Checkout repository
         uses: actions/checkout@v7
