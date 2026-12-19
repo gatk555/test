@@ -17,6 +17,7 @@ jobs:
             base-devel
             mingw-w64-ucrt-x86_64-gcc
             mingw-w64-ucrt-x86_64-make
+            mingw-w64-ucrt-x86_64-pkgconf
             mingw-w64-ucrt-x86_64-gtk3
       - name: Checkout repository
         uses: actions/checkout@v7
@@ -42,7 +43,7 @@ jobs:
     steps:
       - name: Install Dependencies
         run: | 
-          HOMEBREW_NO_INSTALL_FROM_API=1 brew install make gtk+3
+          brew install make gtk+3
 
       - name: Checkout repository
         uses: actions/checkout@v7
@@ -61,5 +62,5 @@ jobs:
 
       - uses: actions/upload-artifact@v6
         with:
-          name: Blink_win
+          name: Blink_macos_x64
           path: libblink.so
