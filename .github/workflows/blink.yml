@@ -29,13 +29,21 @@ jobs:
         run: |
           cd lib
           make
-          cd ../test
+          ls -l ..
+          cd ../tests
           make
+
+      - name: Assemble
+        run: |
+          mkdir save
+          mv libblink.* save
+          mv tests/test save/test.exe
+          mv tests/grid save/grid.exe
 
       - uses: actions/upload-artifact@v6
         with:
           name: Blink_win
-          path: libblink.so
+          path: save
 
   build-darwin-x64:
     # macos-latest is an ARM architecture runner, you need to use the suffix -intel
@@ -44,6 +52,8 @@ jobs:
       - name: Install Dependencies
         run: | 
           brew install make gtk+3 || true
+          brew ls -v gtk+3 || true
+          false
 
       - name: Checkout repository
         uses: actions/checkout@v7
@@ -55,7 +65,7 @@ jobs:
         run: |
           cd lib
           make
-          cd ../test
+          cd ../tests
           make
           cd ..
           ls
