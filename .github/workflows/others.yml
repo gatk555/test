@@ -9,7 +9,7 @@ jobs:
       - uses: actions/checkout@v6
         with:
           repository: gatk555/ngspice
-          ref: gh_pm48
+          ref: ga_dev
       - name: Install Dependencies
         run: |
           brew install make automake bison
@@ -62,7 +62,7 @@ jobs:
       - uses: actions/checkout@v6
         with:
           repository: gatk555/ngspice
-          ref: gh_pm48
+          ref: ga_dev
       - name: Save SHA for Windows
         id: set-output
         run: |
@@ -106,7 +106,7 @@ jobs:
 
   build-win-X64:
     runs-on: windows-latest
-    needs: build-macos-arm64
+    needs: build-macos-x86_64
     steps:
       - name: Flex and Bison
         run: |
@@ -127,7 +127,7 @@ jobs:
       - uses: actions/checkout@v6
         with:
           repository: gatk555/ngspice
-          ref: gh_pm48
+          ref: ga_dev
       - uses: microsoft/setup-msbuild@v3
       - name: Build
         shell: cmd
@@ -186,7 +186,7 @@ jobs:
 
   build-win_msys:
     runs-on: windows-latest
-    needs: build-macos-arm64
+    needs: build-macos-x86_64
     defaults:
       run:
         shell: msys2 {0}
@@ -213,7 +213,7 @@ jobs:
       - uses: actions/checkout@v6
         with:
           repository: gatk555/ngspice
-          ref: gh_pm48
+          ref: ga_dev
       - name: Build
         run: |
           ./compile_min.sh
