@@ -201,13 +201,6 @@ jobs:
             flex
             bison
             autotools
-      - name: Flex and Bison
-        shell: cmd
-        run: |
-          md ..\flex-bison
-          cd ..\flex-bison
-          curl.exe -L -O "https://github.com/lexxmark/winflexbison/releases/download/v2.5.25/win_flex_bison-2.5.25.zip"
-          unzip win_flex_bison-2.5.25
       - uses: actions/checkout@v6
         with:
           repository: gatk555/ngspice
