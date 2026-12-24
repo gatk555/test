@@ -106,7 +106,6 @@ jobs:
 
   build-win-X64:
     runs-on: windows-latest
-    needs: build-macos-x86_64
     steps:
       - name: Flex and Bison
         run: |
@@ -186,7 +185,6 @@ jobs:
 
   build-win_msys:
     runs-on: windows-latest
-    needs: build-macos-x86_64
     defaults:
       run:
         shell: msys2 {0}
