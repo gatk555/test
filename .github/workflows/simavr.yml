@@ -295,7 +295,7 @@ jobs:
           ref: test
       - name: Install Dependencies
         run: | 
-          HOMEBREW_NO_INSTALL_FROM_API=1 brew install make libelf freeglut patchelf 
+          brew install libelf freeglut patchelf 
           brew trust osx-cross/avr
           brew tap osx-cross/avr
           brew install avr-gcc@9 avr-binutils
